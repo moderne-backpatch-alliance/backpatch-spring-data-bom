@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2023.0.12.1-backpatch-00001
+baseline: v2023.0.12+backpatch.baseline
+fixes:
+  - cve: CVE-2026-41696
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/24d5afc0c7df223150e06fce3f64c226bcc88ca2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41696
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/7142c41
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: New in this release; ported onto 2023.0.12; fixed at 4.1.12.1-backpatch-00001 (backpatch-spring-data-mongodb@7142c41).
+tests:
+  commit: eccc2bb231d7c8d5ea1389de210bfe6d221ddcc1
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-mongodb-4.1.12.1-backpatch-00001-tests.zip
+  report_sha256: d7e7c35e7b727fc0b4b646fb05322eadc1072ccd910b61cb78ebb4b5160749a3
+  result: pass
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41696 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v4.1.12.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
