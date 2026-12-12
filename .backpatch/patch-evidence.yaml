@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2021.0.12.1-backpatch-00001
+baseline: v2021.0.12+backpatch.baseline
+fixes:
+  - cve: CVE-2026-41711
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/c3b2abf2968d6fdbd4bbbecf58fec0832ea69755
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41711
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/e6053ef
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 2021.0.12; fixed at 2.5.12.1-backpatch-00001 (backpatch-spring-data-commons@e6053ef).
+tests:
+  commit: 01ad308117d3462e6fa98df22d1b523d4d0fc119
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-commons-2.5.12.1-backpatch-00001-tests.zip
+  report_sha256: c4ff65d1dd7f40b6ca6f09be7b078956c375fdbd652d1e21c3b2a195e9ade238
+  result: pass
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41711 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v2.5.12.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
