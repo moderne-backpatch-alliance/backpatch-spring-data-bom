@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2024.0.13.1-backpatch-00004
+release: 2024.0.13.1-backpatch-00005
 baseline: v2024.0.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41696
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: New in this release; ported onto 2024.0.13; fixed at 4.3.13.1-backpatch-00004 (backpatch-spring-data-mongodb@b27f011).
+    note: Carried from 2024.0.13.1-backpatch-00004; ported onto 2024.0.13; fixed at 4.3.13.1-backpatch-00004 (backpatch-spring-data-mongodb@b27f011).
+  - cve: CVE-2026-41721
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/e33b68517cf4e207a36bb3d520a93b3d10842bd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41721
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/f5d4611
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 2024.0.13; fixed at 3.3.13.1-backpatch-00005 (backpatch-spring-data-commons@f5d4611).
 tests:
-  commit: 04fd5bc7b81d1aa712d59d3294251e4c837d64ae
+  commit: b77c4d8f398bde5bd693262269c29efb7661b827
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-data-mongodb-4.3.13.1-backpatch-00004-tests.zip
-  report_sha256: 2194935b414fd79d0c0a2fbf7eb1a229bd17c1c14055312f064f85425d49237f
+  report: spring-data-commons-3.3.13.1-backpatch-00005-tests.zip
+  report_sha256: 1608dde134cbc673fe7da0711539cb96af9819de0e78888279dd929843bbe544
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41717 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v4.3.13.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41721 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v3.3.13.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
