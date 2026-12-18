@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2021.0.12.1-backpatch-00003
+release: 2021.0.12.1-backpatch-00004
 baseline: v2021.0.12+backpatch.baseline
 fixes:
   - cve: CVE-2026-41711
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-commons
-    note: New in this release; ported onto 2021.0.12; fixed at 2.5.12.1-backpatch-00003 (backpatch-spring-data-commons@cb12fb1).
+    note: Carried from 2021.0.12.1-backpatch-00003; ported onto 2021.0.12; fixed at 2.5.12.1-backpatch-00003 (backpatch-spring-data-commons@cb12fb1).
+  - cve: CVE-2022-22980
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/7c5ac764b343d45e5d0abbaba4e82395b471b4c4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-22980
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/d4a74a7
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: New in this release; ported onto 2021.0.12; fixed at 3.2.12.1-backpatch-00001 (backpatch-spring-data-mongodb@d4a74a7).
 tests:
-  commit: 5a5e219ab5f5ce71babb011d05258ddc00e6d3db
+  commit: 82089fb7ec867fc19908e973c0fec939c9eecdb0
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-data-commons-2.5.12.1-backpatch-00003-tests.zip
-  report_sha256: 2201f224a50525b650854e04b7a93a5df7f76b142a3a58887e97beb2c2c9908b
+  report: spring-data-mongodb-3.2.12.1-backpatch-00001-tests.zip
+  report_sha256: f6df766399e11cab013f3a6b0ca5a68934eb8a024f301997181731322aa654cb
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41721 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v2.5.12.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-22980 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v3.2.12.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
